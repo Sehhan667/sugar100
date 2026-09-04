@@ -66,6 +66,7 @@ execute unless score *InGame InGame matches 1 run schedule clear zhanqiao:25s
 
 
 #喜掉了之后执行（补充物品）
+execute if score *InMowanGame InMowanGame matches 1 run function zhanqiao:mowan_mode/tick_mowan
 execute as @a[scores={death=1..}] at @s unless score *InBoxGame InBoxGame matches 1 run function zhanqiao:death
 execute as @a[scores={death=1..}] at @s if score *InBoxGame InBoxGame matches 1 run function zhanqiao:battlebox/boxdeath
 execute if score *InShotGameWin InShotGameWin matches 1 run execute as @a[team=red,scores={death=1..}] at @s run scoreboard players add *蓝队 score 1

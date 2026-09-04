@@ -1,0 +1,159 @@
+{
+  "anvil_cost": 2,
+  "description": "",
+  "effects": {
+    "minecraft:post_piercing_attack":[
+        {
+            "effect": {
+                "type": "change_item_damage",
+                "amount": 1
+            },
+            "requirements": [
+                {
+                    "condition": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "equipment": {
+                            "mainhand": {
+                                "predicates": {
+                                    "damage": {
+                                        "damage": {
+                                            "max": 29
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "effect": {
+                "type": "run_function",
+                "function": "gun:trigger"
+            },
+            "requirements": [
+                {
+                    "condition": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "equipment": {
+                            "mainhand": {
+                                "predicates": {
+                                    "damage": {
+                                        "damage": {
+                                            "max": 29
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "effect":{
+                "type":"play_sound",
+                "sound":[
+                    "minecraft:item.shield.block"
+                ],
+                "volume":1,
+                "pitch": 1.0
+            },
+            "requirements": [
+                {
+                    "condition": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "equipment": {
+                            "mainhand": {
+                                "predicates": {
+                                    "damage": {
+                                        "damage": {
+                                            "max": 29
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "effect":{
+                "type":"play_sound",
+                "sound":[
+                    "minecraft:entity.generic.explode"
+                ],
+                "volume":0.1,
+                "pitch": 2.0
+            },
+            "requirements": [
+                {
+                    "condition": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "equipment": {
+                            "mainhand": {
+                                "predicates": {
+                                    "damage": {
+                                        "damage": {
+                                            "max": 29
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "effect":{
+                "type":"play_sound",
+                "sound":[
+                    "minecraft:item.flintandsteel.use"
+                ],
+                "volume":1,
+                "pitch": 1.0
+            },
+            "requirements": [
+                {
+                    "condition": "entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "equipment": {
+                            "mainhand": {
+                                "predicates": {
+                                    "damage": {
+                                        "damage": {
+                                            "min": 30
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 8
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 8
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "firework_star",
+  "weight": 5
+}

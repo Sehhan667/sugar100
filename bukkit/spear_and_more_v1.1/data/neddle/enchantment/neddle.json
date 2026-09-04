@@ -1,0 +1,53 @@
+{
+  "anvil_cost": 2,
+  "description": "",
+  "effects": {
+    "minecraft:post_piercing_attack":[
+        {
+            "effect": {
+                "type": "run_function",
+                "function": "neddle:trigger"
+            }
+        }
+    ],
+    "tick": [
+        {
+            "effect": {
+              "type": "minecraft:apply_impulse",
+              "coordinate_scale": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "direction": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "magnitude": 1
+            },
+            "requirements": {
+                "condition": "entity_properties",
+                "entity": "this",
+                "predicate": {
+                    "nbt": "{Tags:[\"neddle_jump\"]}"
+                }
+            }
+        }
+    ]
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 8
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 8
+  },
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "firework_star",
+  "weight": 5
+}

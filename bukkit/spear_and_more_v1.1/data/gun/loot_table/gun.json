@@ -1,0 +1,62 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "firework_star",
+                    "functions": [
+                        {
+                            "function": "set_components",
+                            "components": {
+                                "max_damage": 31,
+                                "damage": 0,
+                                "max_stack_size":1,
+                                "item_model":"minecraft:copper_spear",
+                                "consumable": {
+                                    "animation": "block",
+                                    "consume_seconds": 2,
+                                    "sound": "minecraft:block.vault.insert_item_fail",
+                                    "has_consume_particles": false,
+                                    "on_consume_effects": [
+                                        {
+                                            "type": "play_sound",
+                                            "sound": "minecraft:block.vault.open_shutter"
+                                        }
+                                    ]
+                                },
+                                "use_remainder": {
+                                    "id": "firework_star",
+                                    "components": {
+                                        "custom_data": "{gun_refill:1b}",
+                                        "item_model":"minecraft:copper_spear",
+                                        "item_name": ""
+                                    }
+                                },
+                                "custom_data": "{gun:1b}",
+                                "enchantments": {
+                                    "gun:gun": 1
+                                },
+                                "piercing_weapon":{
+                                    "min_reach":0,
+                                    "max_reach":0,
+                                    "hitbox_margin":0,
+                                    "dismounts":false
+                                },
+                                "swing_animation":{
+                                    "type":"stab"
+                                },
+                                "enchantment_glint_override": false,
+                                "item_name": "步枪",
+                                "lore":[
+                                    {"text": "左键射击，右键装弹","color": "gray","italic": false}
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

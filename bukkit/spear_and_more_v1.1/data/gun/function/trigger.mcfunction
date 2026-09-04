@@ -1,0 +1,1 @@
+execute anchored eyes positioned ^ ^ ^1 positioned ~ ~-0.5 ~ run function gun:ray

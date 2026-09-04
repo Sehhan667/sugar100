@@ -22,7 +22,13 @@ scoreboard objectives add timeCD dummy
 scoreboard objectives add score dummy "分数"
 scoreboard objectives setdisplay sidebar score
 
+team add mowan
+team modify mowan color green
+team modify mowan collisionRule pushOwnTeam
 
+team add survivors
+team modify survivors color yellow
+team modify survivors collisionRule pushOwnTeam
 
 team add blue
 team modify blue color blue
@@ -53,6 +59,7 @@ scoreboard objectives add InCSGOGame dummy
 scoreboard objectives add InHotSpotGame dummy
 scoreboard objectives add InBoxGame dummy
 scoreboard objectives add InBedGame dummy
+scoreboard objectives add InMowanGame dummy
 #通用计分板：任意游戏进行中=1
 scoreboard objectives add anygame dummy
 
@@ -134,3 +141,12 @@ scoreboard objectives add maxc4time dummy
 scoreboard objectives add maxlefttime dummy
 scoreboard objectives add maxc4timeset dummy
 scoreboard objectives add maxlefttimeset dummy
+
+
+
+
+#----------生化模式----------#
+scoreboard objectives add mowanwait dummy
+scoreboard objectives add mowaningamecd dummy
+scoreboard objectives add healthcd dummy
+scoreboard objectives add mowan_damage_taken minecraft.custom:minecraft.damage_taken

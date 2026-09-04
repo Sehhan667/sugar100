@@ -1,0 +1,1 @@
+execute as @a[tag=neddle_player_timer] at @s run function neddle:move_

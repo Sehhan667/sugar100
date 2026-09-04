@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "1":{
+            "trigger": "consume_item",
+            "conditions": {
+                "item": {
+                    "predicates": {
+                        "custom_data": "{gun:1b}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "gun:refill"
+    }
+}

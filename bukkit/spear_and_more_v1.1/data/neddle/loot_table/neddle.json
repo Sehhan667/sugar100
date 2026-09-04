@@ -1,0 +1,50 @@
+{
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "item",
+                    "name": "firework_star",
+                    "functions": [
+                        {
+                            "function": "set_components",
+                            "components": {
+                                "max_stack_size":1,
+                                "item_model":"minecraft:iron_spear",
+                                "custom_data": "{neddle:1b}",
+                                "enchantments": {
+                                    "neddle:neddle": 1
+                                },
+                                "piercing_weapon":{
+                                    "min_reach":0,
+                                    "max_reach":0,
+                                    "hitbox_margin":0,
+                                    "dismounts":false
+                                },
+                                "minimum_attack_charge":1.0,
+                                "swing_animation":{
+                                    "type":"stab"
+                                },
+                                "enchantment_glint_override": false,
+                                "item_name": "飞针索",
+                                "lore":[
+                                    {"text": "左键向前移动","color": "gray","italic": false}
+                                ],
+                                "attribute_modifiers": [
+                                    {
+                                        "id": "base_attack_speed",
+                                        "type": 
+                                        "attack_speed",
+                                        "amount": -3,
+                                        "operation": "add_value"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,1 @@
+function neddle:settle__ with entity @s

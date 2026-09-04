@@ -6,12 +6,6 @@ kill @e[tag=blueflag_display]
 effect clear @a
 
 scoreboard players set *anygame anygame 0
-
-
-#gamemode spectator @a[!team=blue,!team=red]
-#setblock 40 70 11 redstone_block
-#effect give @a slowness 3 255 true
-#effect give @a[team=red] slowness 3 255 true
 execute if score *InHotSpotGame InHotSpotGame matches 1 run function zhanqiao:hotspot_mode/hotspotreset
 #刷新场景
 execute if score *InGame InGame matches 1 run setblock 34 70 11 redstone_block
@@ -31,14 +25,6 @@ execute if score *InMLGGame InMLGGame matches 1 run tp @a[team=red] 34.50 110.00
 execute if score *InBedGame InBedGame matches 1 run tp @a[team=blue] 34 105 48 facing 34.5 110 11.5
 execute if score *InBedGame InBedGame matches 1 run tp @a[team=red] 35 105 -24 facing 34.5 110 11.5
 
-#flag入场
-#execute if score *InFlagGame InFlagGame matches 1 run tp @a[team=blue] 25 100 56 facing 34.5 110 11.5
-#execute if score *InFlagGame InFlagGame matches 1 run tp @a[team=red] 43 100 -33 facing 34.5 110 11.5
-
-execute unless score *InGame InGame matches 1 unless score *InMLGGame InMLGGame matches 1 unless score *InBedGame InBedGame matches 1 if score *map map matches 0 run function zhanqiao:map/go/gostandoff
-execute unless score *InGame InGame matches 1 unless score *InMLGGame InMLGGame matches 1 unless score *InBedGame InBedGame matches 1 if score *map map matches 1 run function zhanqiao:map/go/gonuketown
-execute unless score *InGame InGame matches 1 unless score *InMLGGame InMLGGame matches 1 unless score *InBedGame InBedGame matches 1 if score *map map matches 5 run function zhanqiao:map/go/gosummit
-execute unless score *InGame InGame matches 1 unless score *InMLGGame InMLGGame matches 1 unless score *InBedGame InBedGame matches 1 if score *map map matches 3 run function zhanqiao:map/go/goraid
 
 
 execute if score *InHotSpotGame InHotSpotGame matches 1 run title @a subtitle {"text":"保证只有我方成员待在热点内以持续获得分数，150分获胜！","color":"yellow"}
@@ -55,13 +41,7 @@ execute if score *InFlagGame InFlagGame matches 1 run title @a title {"text":"�
 
 execute if score *InShotGameWin InShotGameWin matches 1 run execute as @a[team=blue] at @s run tp @s 25 100 56
 execute if score *InShotGameWin InShotGameWin matches 1 run execute as @a[team=red] at @s run tp @s 43 100 -32
-#shot入场
-#execute if score *InShotGame InShotGame matches 1 run tp @a[team=blue] 25 100 56 facing 34.5 110 11.5
-#execute if score *InShotGame InShotGame matches 1 run tp @a[team=red] 43 100 -33 facing 34.5 110 11.5
 
-#csgo入场
-#execute if score *InCSGOGame InCSGOGame matches 1 run tp @a[team=blue] -299 115 -153 facing 34.5 110 11.5
-#execute if score *InCSGOGame InCSGOGame matches 1 run tp @a[team=red] -202 109 -119 facing 34.5 110 11.5
 
 kill @e[type=arrow]
 
@@ -147,3 +127,6 @@ execute as @a at @s run attribute @s movement_speed modifier remove move
 #是否低版本pvp
 execute if score *ifoldpvp ifoldpvp matches 1 run function zhanqiao:oldpvp
 execute if score *ifoldpvp ifoldpvp matches 0 run function zhanqiao:newpvp
+
+
+execute if score *InMowanGame InMowanGame matches 1 run function zhanqiao:mowan_mode/resetmowan
