@@ -30,7 +30,7 @@
   "pattern": "ring",
   "sneak": "none",
   "hit_effect": "flame",
-  "move_speed": 0,
+  "move_speed": -0.01,
   "model": "crossbow",
   "color": "gold",
   "pitch": 0.72,

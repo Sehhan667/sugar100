@@ -30,7 +30,7 @@
   "pattern": "random",
   "sneak": "none",
   "hit_effect": "none",
-  "move_speed": 0,
+  "move_speed": 0.01,
   "model": "crossbow",
   "color": "aqua",
   "pitch": 1.75,

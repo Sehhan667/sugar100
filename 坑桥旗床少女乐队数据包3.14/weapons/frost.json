@@ -30,7 +30,7 @@
   "pattern": "random",
   "sneak": "scope",
   "hit_effect": "none",
-  "move_speed": 0,
+  "move_speed": -0.02,
   "model": "spyglass",
   "color": "gold",
   "pitch": 0.7,

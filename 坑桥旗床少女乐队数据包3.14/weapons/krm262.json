@@ -30,7 +30,7 @@
   "pattern": "ring",
   "sneak": "slide",
   "hit_effect": "none",
-  "move_speed": 0,
+  "move_speed": 0.01,
   "model": "netherite_axe",
   "color": "aqua",
   "pitch": 0.55,

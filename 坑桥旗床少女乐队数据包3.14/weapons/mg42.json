@@ -30,7 +30,7 @@
   "pattern": "random",
   "sneak": "none",
   "hit_effect": "none",
-  "move_speed": 0,
+  "move_speed": -0.02,
   "model": "copper_axe",
   "color": "aqua",
   "pitch": 1.05,

@@ -30,7 +30,7 @@
   "pattern": "random",
   "sneak": "scope",
   "hit_effect": "flame",
-  "move_speed": 0,
+  "move_speed": -0.02,
   "model": "blaze_powder",
   "color": "aqua",
   "pitch": 0.85,
