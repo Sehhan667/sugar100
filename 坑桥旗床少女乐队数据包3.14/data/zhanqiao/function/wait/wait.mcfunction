@@ -1,3 +1,4 @@
+execute if score #eco zq_state matches 1 run return 0
 #execute if score *anygame anygame matches 0 run return fail
 #execute unless score *anygame anygame matches 1 run execute as @a at @s run attribute @s movement_speed base reset
 #execute unless score *anygame anygame matches 1 run execute as @a at @s run attribute @s jump_strength base reset
@@ -16,3 +17,4 @@ schedule function zhanqiao:wait/3s 3s replace
 schedule function zhanqiao:wait/4s 4s replace
 schedule function zhanqiao:wait/5s 5s replace
 effect give @a resistance 4 255 true
+scoreboard players set #locked zq_state 1

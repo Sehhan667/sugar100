@@ -1,3 +1,4 @@
+execute if entity @s[gamemode=spectator] run return 0
 #debug
 execute if score *debug debug matches 1 run tellraw @a "handle_red_flag_hit.mcfunction executed"
 execute if entity @s[tag=carrying_red_flag] run tellraw @s "你已经持有旗帜了！"

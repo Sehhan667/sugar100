@@ -1,0 +1,1 @@
+$summon block_display $(pos) {Tags:["spot_display","whiteglow"],block_state:{Name:"minecraft:white_stained_glass"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-0.5f,-0.9f,-0.5f],scale:[$(dx)f,1f,$(dz)f]},teleport_duration:1}

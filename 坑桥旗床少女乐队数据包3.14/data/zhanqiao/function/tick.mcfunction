@@ -1,3 +1,6 @@
+function zhanqiao:team/tick
+function zhanqiao:shot_mode/gun/preferences
+function zhanqiao:economy/requests
 #通用计分板：只要任意游戏进行中就为1（每tick根据各玩法标志动态计算）
 
 execute if score *InGame InGame matches 1 run scoreboard players set *anygame anygame 1
@@ -43,7 +46,7 @@ execute if score *InFlagGame InFlagGame matches 1 run function zhanqiao:flag_mod
 #射射射模式专属tick
 execute if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/shot_tick
 #csgotick
-execute if score *InCSGOGame InCSGOGame matches 1 run function zhanqiao:csgo_mode/csgotick
+execute if score #phase zq_state matches 2 if score *InCSGOGame InCSGOGame matches 1 run function zhanqiao:csgo_mode/csgotick
 #热点tick
 execute if score *InHotSpotGame InHotSpotGame matches 1 run function zhanqiao:hotspot_mode/hotspottick
 #
@@ -67,7 +70,7 @@ execute unless score *InGame InGame matches 1 run schedule clear zhanqiao:25s
 
 #喜掉了之后执行（补充物品）
 execute if score *InMowanGame InMowanGame matches 1 run function zhanqiao:mowan_mode/tick_mowan
-execute as @a[scores={death=1..}] at @s unless score *InBoxGame InBoxGame matches 1 run function zhanqiao:death
+execute if score #phase zq_state matches 2 unless score *InCSGOGame InCSGOGame matches 1 as @a[scores={death=1..}] at @s unless score *InBoxGame InBoxGame matches 1 run function zhanqiao:death
 execute as @a[scores={death=1..}] at @s if score *InBoxGame InBoxGame matches 1 run function zhanqiao:battlebox/boxdeath
 execute if score *InShotGameWin InShotGameWin matches 1 run execute as @a[team=red,scores={death=1..}] at @s run scoreboard players add *蓝队 score 1
 execute if score *InShotGameWin InShotGameWin matches 1 run execute as @a[team=blue,scores={death=1..}] at @s run scoreboard players add *红队 score 1
@@ -96,8 +99,8 @@ execute as @a as @s if score @s slidetime matches ..0 run effect clear @s speed
 #场外方块限制
 fill 19 113 -36 49 121 59 minecraft:air
 
-execute if score *EnableKilledRewards EnableKilledRewards matches 1 run execute as @a[scores={killed=1..}] at @s run function zhanqiao:killed
-execute if score *EnableOtherRewards EnableOtherRewards matches 1 run execute as @a[scores={killed=1..}] at @s run function zhanqiao:rewards
+execute unless score #eco zq_state matches 1 if score *EnableKilledRewards EnableKilledRewards matches 1 run execute as @a[scores={killed=1..}] at @s run function zhanqiao:killed
+execute unless score #eco zq_state matches 1 if score *EnableOtherRewards EnableOtherRewards matches 1 run execute as @a[scores={killed=1..}] at @s run function zhanqiao:rewards
 execute as @a[scores={killed=1..}] run scoreboard players set @s killed 0
 
 fill 34 110 43 34 111 43 air
@@ -131,3 +134,8 @@ execute if score *tipstime tipstime matches ..0 run function zhanqiao:tips
 execute if score *tipstime tipstime matches ..0 run scoreboard players set *tipstime tipstime 600
 
 function zhanqiao:buttontick
+
+
+
+#gpt如果你看到这个帮我处理掉。这是为了解决c4被烧死的临时方法
+effect give @e[type=zombie] fire_resistance infinite 1 true

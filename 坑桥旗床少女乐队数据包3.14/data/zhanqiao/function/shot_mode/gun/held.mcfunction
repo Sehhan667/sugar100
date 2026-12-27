@@ -1,0 +1,5 @@
+execute if score @s mag matches 0 if score @s ammo matches 1.. run return run function zhanqiao:shot_mode/gun/start_load
+execute if score @s mag matches 0 run return run title @s actionbar {text:"弹药耗尽",color:"red"}
+execute if score #eco zq_state matches 1 run title @s actionbar [{text:"＄",color:"gold"},{score:{name:"@s",objective:"ec_cash"}},{text:"   弹匣 ",color:"yellow"},{score:{name:"@s",objective:"mag"}},{text:" / "},{score:{name:"@s",objective:"ammo"}},{text:"   护甲 ",color:"aqua"},{score:{name:"@s",objective:"ec_vest"}}]
+execute unless score #eco zq_state matches 1 run title @s actionbar [{text:"弹匣 ",color:"yellow"},{score:{name:"@s",objective:"mag"}},{text:"  /  备弹 ",color:"gray"},{score:{name:"@s",objective:"ammo"}}]
+execute if items entity @s weapon.mainhand paper[custom_data~{scope:1}] unless score #locked zq_state matches 1 if predicate {condition:"minecraft:entity_properties",entity:"this",predicate:{type_specific:{type:"minecraft:player",input:{sneak:true}}}} run function zhanqiao:shot_mode/gun/zoom

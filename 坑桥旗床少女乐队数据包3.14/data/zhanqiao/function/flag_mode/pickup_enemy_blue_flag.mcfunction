@@ -13,3 +13,5 @@ kill @e[tag=blueflag_display]
 # 给玩家头盔放上红色旗帜
 item replace entity @a[tag=carrying_blue_flag] armor.head with minecraft:blue_banner
 
+
+scoreboard players set #blueFlag zq_state 1

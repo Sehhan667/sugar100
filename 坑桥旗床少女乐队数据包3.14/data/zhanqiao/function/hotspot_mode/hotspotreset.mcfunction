@@ -3,26 +3,23 @@ gamemode adventure @a[team=red]
 execute if score *buildinspot buildinspot matches 1 run gamemode survival @a[team=blue]
 execute if score *buildinspot buildinspot matches 1 run gamemode survival @a[team=red]
 
-#清理旧热点展示实体
-kill @e[tag=spot_display]
-
-
-
+# 初始出生点独立于切点时随机选择的重生点。
+data modify storage zhanqiao:maps active.hotspot.current set value {}
+data modify storage zhanqiao:maps active.hotspot.current.red set from storage zhanqiao:maps active.hotspot.red
+data modify storage zhanqiao:maps active.hotspot.current.blue set from storage zhanqiao:maps active.hotspot.blue
+function zhanqiao:map/go/teams with storage zhanqiao:maps active.hotspot.current
 scoreboard players set *hotspotposition hotspotposition 0
-#生成初始热点展示实体（切点时会由spotswitch重建）
-execute if score *map map matches 0 run function zhanqiao:hotspot_mode/point/standoff/spotdisplay
-execute if score *map map matches 1 run function zhanqiao:hotspot_mode/point/nuketown/spotdisplay
-execute if score *map map matches 5 run function zhanqiao:hotspot_mode/point/summit/spotdisplay
-scoreboard players set *hotspotteamblue hotspotteamblue 0
-scoreboard players set *hotspotteamred hotspotteamred 0
-scoreboard players set *hotspotposition hotspotposition 0
-scoreboard players set *hotspotteamblue hotspotteamblue 0
-scoreboard players set *hotspotteamred hotspotteamred 0
-scoreboard players set *hotspotteamblue hotspotteamblue 0
-scoreboard players set *hotspotaddblue hotspotaddblue 0
-scoreboard players set *hotspotaddred hotspotaddred 0
-scoreboard players set *hotspotswitchtime hotspotswitchtime 0
-scoreboard players reset *hotspotspawnposition hotspotspawnposition 
+scoreboard players reset *hotspotspawnposition hotspotspawnposition
+execute store result score #points map run data get storage zhanqiao:maps active.hotspot.points
+execute store result score #spawns map run data get storage zhanqiao:maps active.hotspot.spawns
+scoreboard players remove #spawns map 1
+execute store result storage zhanqiao:maps active.hotspot.last int 1 run scoreboard players get #spawns map
+
+# 清理上局留下的信标底座，只在进场时遍历一次。
+data modify storage zhanqiao:maps remaining set from storage zhanqiao:maps active.hotspot.points
+function zhanqiao:hotspot_mode/clear_beacons
+function zhanqiao:hotspot_mode/activate {index:0}
+
 bossbar add hotspotblue "热点进度"
 bossbar set hotspotblue max 200
 bossbar set minecraft:hotspotblue visible true

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>战桥 · 武器编辑器</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><path fill="#ffbf47" d="M2 10 18 1l16 9-16 9zM2 14l14 8v13L2 27zM20 22l14-8v6l-8 5v6l-6 4z"/><path fill="#ffbf47" d="m30 26 4-2v3l-4 2z"/></svg><strong>战桥</strong><i></i>武器编辑器</div>
+ <div class="tools"><span id="status" role="status">读取中…</span><button id="revert" data-icon="undo" title="还原当前武器的未保存更改">还原</button><button class="primary" id="save" data-icon="save" title="保存全部修改并同步菜单（Ctrl+S）">保存并生成</button></div>
+</header>
+<div class="shell">
+ <aside>
+  <div class="shelf"><div class="row"><h2>武器库 <small id="total"></small></h2><button class="add" id="add" data-icon="plus">新建武器</button></div>
+   <label class="search"><span data-icon="search"></span><input aria-label="搜索武器" type="search" id="search" placeholder="搜索名称、编号或类别"><kbd>⌘</kbd></label>
+   <div id="filter" class="segments"><button data-filter="all" class="on">全部</button><button data-filter="primary">主武器</button><button data-filter="pistol">手枪</button></div>
+  </div>
+  <nav id="list" aria-label="武器列表"></nav>
+  <footer><button id="reload" data-icon="reload">重新载入</button><button id="help" data-icon="help">使用说明</button></footer>
+ </aside>
+ <main>
+  <section class="workspace">
+   <div class="headline">
+    <div><div class="title"><h1 id="name">载入武器库</h1><span id="badge"></span></div><div class="file" id="filename"></div></div>
+    <button id="duplicate" data-icon="copy">复制武器</button>
+   </div>
+   <div id="notice" role="alert" hidden></div>
+   <div class="columns">
+    <article class="card editor">
+     <div id="tabs"><button data-tab="base" data-icon="tune" class="on">基础参数</button><button data-tab="damage" data-icon="target">伤害与弹道</button><button data-tab="extra" data-icon="box">外观与经济</button></div>
+     <div id="form"></div>
+    </article>
+    <div class="preview">
+     <section class="card">
+      <div class="blueprint"><div class="row"><span class="caption" data-icon="eye">武器示意</span><span class="mono" id="serial"></span></div>
+       <div id="drawing"></div><div class="row meta"><span id="type"></span><span id="mode"></span></div>
+      </div>
+      <div id="metrics"></div>
+     </section>
+     <section class="card chart"><div class="row"><h3>伤害衰减</h3><span class="legend"><i></i>身体<i></i>头部</span></div>
+      <div id="plot"></div><div class="chartInfo" id="readout"></div></section>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+<dialog id="dialog"><div id="modal"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

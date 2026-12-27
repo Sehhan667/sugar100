@@ -1,0 +1,41 @@
+{
+  "id": 7,
+  "key": "manowar",
+  "name": "Man O'War",
+  "category": "rifle",
+  "fire_mode": "auto",
+  "interval_ticks": 8,
+  "magazine": 12,
+  "reserve": 60,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 25,
+      "body": 6.7,
+      "head": 11.72
+    },
+    {
+      "until": 48,
+      "body": 5.2,
+      "head": 9.1
+    },
+    {
+      "until": 84,
+      "body": 3.8,
+      "head": 6.65
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0,
+  "pattern": "random",
+  "sneak": "scope",
+  "hit_effect": "flame",
+  "move_speed": 0,
+  "model": "blaze_powder",
+  "color": "aqua",
+  "pitch": 0.85,
+  "price": 2700,
+  "kill_reward": 300,
+  "slot": "primary",
+  "hip_spread_deg": 1.5
+}

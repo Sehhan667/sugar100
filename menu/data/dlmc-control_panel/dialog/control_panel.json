@@ -16,6 +16,9 @@
               {"label": "重置地图","action": {"type": "minecraft:run_command","command": "function zhanqiao:gunmu_gg"}},
               {"label": "红队强制得分","action": {"type": "minecraft:run_command","command": "function zhanqiao:redwin"}},
               {"label": "蓝队强制得分","action": {"type": "minecraft:run_command","command": "function zhanqiao:bluewin"}},
+              {"label": "经济爆破开局","action": {"type": "minecraft:run_command","command": "function zhanqiao:economy/start"}},
+              {"label": "购买装备","action": {"type": "minecraft:run_command","command": "trigger zq_buy"}},
+              {"label": "经济爆破战报","action": {"type": "minecraft:run_command","command": "trigger zq_stats"}},
               {"label": "更改主武器","action": {"type": "minecraft:show_dialog","dialog": "dlmc-control_panel:mainweapon_menu"}},
               {"label": "更改副武器","action": {"type": "minecraft:show_dialog","dialog": "dlmc-control_panel:offweapon_menu"}},
               {"label": "更改道具","action": {"type": "minecraft:show_dialog","dialog": "dlmc-control_panel:prop_menu"}}

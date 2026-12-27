@@ -1,0 +1,44 @@
+{
+  "id": 10,
+  "key": "trio",
+  "name": "三弦 P3",
+  "category": "连发手枪",
+  "fire_mode": "burst",
+  "interval_ticks": 6,
+  "magazine": 18,
+  "reserve": 54,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 12,
+      "body": 3.65,
+      "head": 7.3
+    },
+    {
+      "until": 24,
+      "body": 2.8,
+      "head": 5.6
+    },
+    {
+      "until": 44,
+      "body": 2,
+      "head": 4
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0.8,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "amethyst_shard",
+  "color": "green",
+  "pitch": 1.45,
+  "price": 500,
+  "kill_reward": 300,
+  "slot": "pistol",
+  "burst": {
+    "shots": 3,
+    "interval_ticks": 2
+  }
+}

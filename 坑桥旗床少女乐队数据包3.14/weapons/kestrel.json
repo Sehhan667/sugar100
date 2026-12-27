@@ -1,0 +1,40 @@
+{
+  "id": 13,
+  "key": "kestrel",
+  "name": "红隼 AR",
+  "category": "突击步枪",
+  "fire_mode": "auto",
+  "interval_ticks": 3,
+  "magazine": 30,
+  "reserve": 90,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 25,
+      "body": 5.55,
+      "head": 14
+    },
+    {
+      "until": 55,
+      "body": 4.7,
+      "head": 11.5
+    },
+    {
+      "until": 94,
+      "body": 3.9,
+      "head": 9.5
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0.23,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "crossbow",
+  "color": "gold",
+  "pitch": 0.95,
+  "price": 3100,
+  "kill_reward": 300,
+  "slot": "primary"
+}

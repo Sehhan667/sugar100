@@ -1,3 +1,5 @@
+execute if score #eco zq_state matches 1 if score #locked zq_state matches 1 run return 0
+execute if entity @s[gamemode=spectator] run return 0
 #debug
 execute if score *debug debug matches 1 run tellraw @a "handle_c4_hit.mcfunction executed"
 # 标记玩家持旗及旗帜颜色
@@ -10,4 +12,3 @@ execute if entity @e[type=zombie,distance=5..,limit=1] run playsound block.ameth
 
 # 给玩家头盔放上红色旗帜
 #item replace entity @a[tag=carrying_red_flag] armor.head with minecraft:red_banner[enchantments={"projectile_protection":13}]
-

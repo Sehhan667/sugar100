@@ -1,3 +1,9 @@
+execute as @a[tag=zq_zoom] run function zhanqiao:shot_mode/gun/unzoom
+kill @e[type=block_display,tag=smoke_cloud]
+# 回合开始前解除阵亡和中途加入的候场状态，确保本次发装包含他们。
+execute if score *InCSGOGame InCSGOGame matches 1 run tag @a remove zq_pending
+execute if score *InCSGOGame InCSGOGame matches 1 run gamemode adventure @a[team=!spectator]
+execute unless score #eco zq_state matches 1 if score *InCSGOGame InCSGOGame matches 1 run scoreboard players set @a[team=!spectator,scores={offweapon=2}] offweapon 0
 execute if score *InGame InGame matches 1 run clear @a #zhanqiao:clear
 kill @e[type=zombie]
 kill @e[tag=c4_display]
@@ -47,7 +53,7 @@ kill @e[type=arrow]
 
 #清除旗帜
 execute if score *InFlagGame InFlagGame matches 1 run function zhanqiao:flag_mode/resetflag
-execute if score *InFlagGame InFlagGame matches 1 run gamemode survival @a
+execute if score *InFlagGame InFlagGame matches 1 run gamemode survival @a[team=!spectator]
 
 
 
@@ -100,7 +106,7 @@ execute as @a run effect give @s instant_health 1 28 true
 
 
 #给东西
-execute as @a at @s run function zhanqiao:death
+execute unless score #eco zq_state matches 1 as @a[team=!spectator] at @s run function zhanqiao:death
 #give @a[nbt=!{Inventory:[{id:"minecraft:iron_pickaxe"}]}] iron_pickaxe[unbreakable={},can_break={blocks:["blue_concrete","red_concrete","red_glazed_terracotta","light_blue_glazed_terracotta"]}] 1
 #give @a[nbt=!{Inventory:[{id:"minecraft:stone_sword"}]}] stone_sword[unbreakable={}] 1
 
@@ -115,8 +121,7 @@ scoreboard players set @a cooldown 1
 
 
 
-execute if score *map map matches 1 run function zhanqiao:map/nuketown
-execute if score *map map matches 0 run function zhanqiao:map/standoff
+execute if data storage zhanqiao:maps active.restore run function zhanqiao:map/restore with storage zhanqiao:maps active
 
 
 execute as @a at @s run attribute @s movement_efficiency base reset
@@ -129,4 +134,8 @@ execute if score *ifoldpvp ifoldpvp matches 1 run function zhanqiao:oldpvp
 execute if score *ifoldpvp ifoldpvp matches 0 run function zhanqiao:newpvp
 
 
-execute if score *InMowanGame InMowanGame matches 1 run function zhanqiao:mowan_mode/resetmowan
+execute if score *InMowanGame InMowanGame matches 1 run function zhanqiao:mowan_mode/reset_mowan
+
+execute if score #phase zq_state matches 1.. run function zhanqiao:team/ready
+
+execute if score #eco zq_state matches 1 if score *InCSGOGame InCSGOGame matches 1 run function zhanqiao:economy/round

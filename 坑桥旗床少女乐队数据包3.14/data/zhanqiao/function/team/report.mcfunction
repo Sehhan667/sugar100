@@ -1,0 +1,1 @@
+tellraw @a [{text:"在线分队  ",color:"gray"},{text:"红队 ",color:"red"},{score:{name:"#red",objective:"zq_state"},color:"red"},{text:"  蓝队 ",color:"aqua"},{score:{name:"#blue",objective:"zq_state"},color:"aqua"}]

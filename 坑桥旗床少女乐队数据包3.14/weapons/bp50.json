@@ -1,0 +1,40 @@
+{
+  "id": 2,
+  "key": "bp50",
+  "name": "BP50",
+  "category": "rifle",
+  "fire_mode": "auto",
+  "interval_ticks": 2,
+  "magazine": 30,
+  "reserve": 120,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 14,
+      "body": 3.2,
+      "head": 4.96
+    },
+    {
+      "until": 32,
+      "body": 2.5,
+      "head": 3.87
+    },
+    {
+      "until": 64,
+      "body": 1.8,
+      "head": 2.79
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "crossbow",
+  "color": "yellow",
+  "pitch": 1.55,
+  "price": 2100,
+  "kill_reward": 300,
+  "slot": "primary"
+}

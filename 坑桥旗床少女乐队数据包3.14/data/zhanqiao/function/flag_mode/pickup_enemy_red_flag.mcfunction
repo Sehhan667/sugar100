@@ -13,3 +13,5 @@ kill @e[tag=redflag_display]
 # 给玩家头盔放上红色旗帜
 item replace entity @a[tag=carrying_red_flag] armor.head with minecraft:red_banner
 
+
+scoreboard players set #redFlag zq_state 1

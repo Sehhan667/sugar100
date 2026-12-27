@@ -1,3 +1,7 @@
+execute store result score #allow zq_state run function zhanqiao:team/check {strict:0}
+execute unless score #allow zq_state matches 1 run return fail
+
+function zhanqiao:team/begin
 scoreboard players set *InBoxGame InBoxGame 1
 
 scoreboard players set *InShotGame InShotGame 0

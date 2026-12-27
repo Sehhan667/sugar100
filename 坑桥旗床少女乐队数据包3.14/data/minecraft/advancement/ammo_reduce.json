@@ -1,15 +1,18 @@
 {
-    "criteria": {
-        "shot_arrow": {
-            "trigger": "minecraft:shot_crossbow",
-            "conditions": {
-                "item": {
-                    "items": ["minecraft:crossbow"]
-                }
-            }
+  "criteria": {
+    "hold": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:paper",
+          "predicates": {
+            "minecraft:custom_data": "{zq_fire:1}"
+          }
         }
-    },
-    "rewards": {
-        "function": "zhanqiao:shot_mode/ammo_control"
+      }
     }
+  },
+  "rewards": {
+    "function": "zhanqiao:shot_mode/ammo_control"
+  }
 }

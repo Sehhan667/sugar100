@@ -1,0 +1,40 @@
+{
+  "id": 8,
+  "key": "swift",
+  "name": "雨燕 P9",
+  "category": "轻型手枪",
+  "fire_mode": "single",
+  "interval_ticks": 4,
+  "magazine": 16,
+  "reserve": 64,
+  "quick_charge": 2,
+  "damage": [
+    {
+      "until": 13,
+      "body": 4.2,
+      "head": 9
+    },
+    {
+      "until": 27,
+      "body": 3.35,
+      "head": 7
+    },
+    {
+      "until": 50,
+      "body": 2.45,
+      "head": 5
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0.24,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "flint",
+  "color": "green",
+  "pitch": 1.8,
+  "price": 0,
+  "kill_reward": 300,
+  "slot": "pistol"
+}

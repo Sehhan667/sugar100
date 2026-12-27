@@ -1,0 +1,40 @@
+{
+  "id": 3,
+  "key": "krm262",
+  "name": "KRM262",
+  "category": "shotgun",
+  "fire_mode": "auto",
+  "interval_ticks": 16,
+  "magazine": 6,
+  "reserve": 30,
+  "quick_charge": 0,
+  "damage": [
+    {
+      "until": 6,
+      "body": 2.7,
+      "head": 3.51
+    },
+    {
+      "until": 12,
+      "body": 1.45,
+      "head": 1.88
+    },
+    {
+      "until": 22,
+      "body": 0.55,
+      "head": 0.71
+    }
+  ],
+  "pellets": 9,
+  "spread_deg": 3.2,
+  "pattern": "ring",
+  "sneak": "slide",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "netherite_axe",
+  "color": "aqua",
+  "pitch": 0.55,
+  "price": 1750,
+  "kill_reward": 700,
+  "slot": "primary"
+}

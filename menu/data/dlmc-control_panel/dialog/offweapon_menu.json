@@ -1,20 +1,105 @@
 {
   "type": "minecraft:multi_action",
-
   "can_close_with_escape": true,
   "after_action": "none",
-  "pause" :false,
+  "pause": false,
   "columns": 3,
-
-  "title": [{"text":"更改副武器","color":"#FFFFFF"}],
-  "external_title": [{"text":"测试版本","color":"#FFFFFF"}],
-
-  "actions": [{"label": "装装的菜刀","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 0"}},
-              {"label": "小手弩","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 1"}},
-              {"label": "铁矛","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 2"}},
-              {"label": "回响水晶","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 3"}},
-              {"label": "爆炸弩","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 4"}},
-              {"label": "拆弹器","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 5"}},
-              {"label": "消防斧","action": {"type": "minecraft:run_command","command": "scoreboard players set @s offweapon 6"}},
-              {"label": "重生后生效","action": {"type": "minecraft:run_command","command": "function zhanqiao:menu/noop"}}
-  ]}
+  "title": [
+    {
+      "text": "更改副武器",
+      "color": "#FFFFFF"
+    }
+  ],
+  "external_title": [
+    {
+      "text": "测试版本",
+      "color": "#FFFFFF"
+    }
+  ],
+  "actions": [
+    {
+      "label": "装装的菜刀",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 1"
+      }
+    },
+    {
+      "label": "小手弩",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 2"
+      }
+    },
+    {
+      "label": "铁矛",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 3"
+      }
+    },
+    {
+      "label": "回响水晶",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 4"
+      }
+    },
+    {
+      "label": "爆炸弩",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 5"
+      }
+    },
+    {
+      "label": "拆弹器",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 6"
+      }
+    },
+    {
+      "label": "消防斧",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 7"
+      }
+    },
+    {
+      "label": "雨燕 P9",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 9"
+      }
+    },
+    {
+      "label": "铁砧 .50",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 10"
+      }
+    },
+    {
+      "label": "三弦 P3",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 11"
+      }
+    },
+    {
+      "label": "火花 A12",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_side set 12"
+      }
+    },
+    {
+      "label": "重生后生效",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "function zhanqiao:menu/noop"
+      }
+    }
+  ]
+}

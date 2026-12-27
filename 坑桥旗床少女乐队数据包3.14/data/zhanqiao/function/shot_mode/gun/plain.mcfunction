@@ -1,0 +1,1 @@
+$item replace entity @s weapon.mainhand with minecraft:crossbow[item_model="minecraft:$(model)",enchantment_glint_override=false,custom_data={zq_load:1,zq_gun:$(id),side:$(side)},custom_name={text:"$(name)",color:"$(color)",italic:false},unbreakable={}]

@@ -1,4 +1,4 @@
 scoreboard players set *mowanwait mowanwait 600
 
 
-execute if score *map map matches 5 run tp @a 398 214 839
+function zhanqiao:mowan_mode/enter with storage zhanqiao:maps active.mowan

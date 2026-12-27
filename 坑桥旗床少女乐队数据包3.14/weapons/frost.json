@@ -1,0 +1,41 @@
+{
+  "id": 14,
+  "key": "frost",
+  "name": "霜线 DMR",
+  "category": "精确步枪",
+  "fire_mode": "single",
+  "interval_ticks": 8,
+  "magazine": 10,
+  "reserve": 40,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 32,
+      "body": 9.2,
+      "head": 25
+    },
+    {
+      "until": 65,
+      "body": 8.3,
+      "head": 22
+    },
+    {
+      "until": 108,
+      "body": 7,
+      "head": 18.5
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0,
+  "pattern": "random",
+  "sneak": "scope",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "spyglass",
+  "color": "gold",
+  "pitch": 0.7,
+  "price": 3350,
+  "kill_reward": 250,
+  "slot": "primary",
+  "hip_spread_deg": 1.8
+}

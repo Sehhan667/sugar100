@@ -1,0 +1,199 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "经济爆破  ·  军械库",
+  "columns": 3,
+  "pause": false,
+  "after_action": "close",
+  "body": [
+    {
+      "type": "minecraft:plain_message",
+      "width": 440,
+      "contents": "悬停查看参数  ·  同槽换购会替换旧枪，不退款  ·  每轮限一枚投掷物"
+    }
+  ],
+  "actions": [
+    {
+      "label": "副  雨燕 P9  ＄0",
+      "tooltip": "轻型手枪 · 单发 · 16/64 发 · 50 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 108"
+      }
+    },
+    {
+      "label": "副  三弦 P3  ＄500",
+      "tooltip": "连发手枪 · 连发 · 18/54 发 · 44 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 110"
+      }
+    },
+    {
+      "label": "副  火花 A12  ＄650",
+      "tooltip": "自动手枪 · 自动 · 12/36 发 · 34 格 · 击杀 +＄200",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 111"
+      }
+    },
+    {
+      "label": "副  铁砧 .50  ＄750",
+      "tooltip": "重型手枪 · 单发 · 7/28 发 · 65 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 109"
+      }
+    },
+    {
+      "label": "主  Ots-9  ＄1250",
+      "tooltip": "smg · 自动 · 12/64 发 · 48 格 · 击杀 +＄600",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 105"
+      }
+    },
+    {
+      "label": "主  GKS  ＄1550",
+      "tooltip": "smg · 自动 · 30/120 发 · 72 格 · 击杀 +＄500",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 100"
+      }
+    },
+    {
+      "label": "主  KRM262  ＄1750",
+      "tooltip": "shotgun · 自动 · 6/30 发 · 22 格 · 击杀 +＄700",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 103"
+      }
+    },
+    {
+      "label": "主  BP50  ＄2100",
+      "tooltip": "rifle · 自动 · 30/120 发 · 64 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 102"
+      }
+    },
+    {
+      "label": "主  芦苇 R3  ＄2350",
+      "tooltip": "连发步枪 · 连发 · 27/81 发 · 85 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 112"
+      }
+    },
+    {
+      "label": "主  Man O'War  ＄2700",
+      "tooltip": "rifle · 自动 · 12/60 发 · 84 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 107"
+      }
+    },
+    {
+      "label": "主  红隼 AR  ＄3100",
+      "tooltip": "突击步枪 · 自动 · 30/90 发 · 94 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 113"
+      }
+    },
+    {
+      "label": "主  霜线 DMR  ＄3350",
+      "tooltip": "精确步枪 · 单发 · 10/40 发 · 108 格 · 击杀 +＄250",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 114"
+      }
+    },
+    {
+      "label": "主  MG42  ＄3500",
+      "tooltip": "lmg · 自动 · 60/160 发 · 80 格 · 击杀 +＄300",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 106"
+      }
+    },
+    {
+      "label": "主  ZWP 反装装狙击弓  ＄4550",
+      "tooltip": "sniper · 自动 · 5/25 发 · 120 格 · 击杀 +＄150",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 101"
+      }
+    },
+    {
+      "label": "防弹衣  ＄650",
+      "tooltip": "身体减伤 25%",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 2"
+      }
+    },
+    {
+      "label": "头盔  ＄350",
+      "tooltip": "需要防弹衣，头部减伤 20%",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 3"
+      }
+    },
+    {
+      "label": "拆弹器  ＄400",
+      "tooltip": "防守方专用，拆弹从 8 秒缩短为 4 秒",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 4"
+      }
+    },
+    {
+      "label": "烟雾弹  ＄300",
+      "tooltip": "阻挡视线",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 5"
+      }
+    },
+    {
+      "label": "闪光弹  ＄200",
+      "tooltip": "近距离致盲",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 6"
+      }
+    },
+    {
+      "label": "手雷  ＄300",
+      "tooltip": "范围伤害",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 7"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "关闭"
+  }
+}

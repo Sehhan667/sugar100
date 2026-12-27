@@ -1,0 +1,31 @@
+{
+  "values": [
+    "minecraft:air",
+    "minecraft:void_air",
+    "minecraft:cave_air",
+    "minecraft:water",
+    "minecraft:lava",
+    "minecraft:fire",
+    "minecraft:soul_fire",
+    "minecraft:light",
+    "minecraft:structure_void",
+    "minecraft:short_grass",
+    "minecraft:tall_grass",
+    "minecraft:fern",
+    "minecraft:large_fern",
+    "minecraft:vine",
+    "minecraft:ladder",
+    "minecraft:torch",
+    "minecraft:wall_torch",
+    "minecraft:redstone_wire",
+    "minecraft:tripwire",
+    "minecraft:cobweb",
+    "#minecraft:flowers",
+    "#minecraft:signs",
+    "#minecraft:buttons",
+    "#minecraft:pressure_plates",
+    "#minecraft:banners",
+    "#minecraft:rails",
+    "#minecraft:saplings"
+  ]
+}

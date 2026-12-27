@@ -1,0 +1,40 @@
+{
+  "id": 11,
+  "key": "spark",
+  "name": "火花 A12",
+  "category": "自动手枪",
+  "fire_mode": "auto",
+  "interval_ticks": 2,
+  "magazine": 12,
+  "reserve": 36,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 9,
+      "body": 3.25,
+      "head": 5.8
+    },
+    {
+      "until": 20,
+      "body": 2.1,
+      "head": 3.7
+    },
+    {
+      "until": 34,
+      "body": 1.55,
+      "head": 2.6
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 1.45,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "copper_ingot",
+  "color": "green",
+  "pitch": 1.9,
+  "price": 650,
+  "kill_reward": 200,
+  "slot": "pistol"
+}

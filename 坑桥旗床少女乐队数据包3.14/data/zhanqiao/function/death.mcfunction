@@ -1,3 +1,6 @@
+execute if score *InMowanGame InMowanGame matches 1 if entity @s[team=mowan] run return 0
+execute if entity @s[team=spectator] run return 0
+execute if entity @s[tag=zq_pending] run return 0
 #debug
 execute if score *debug debug matches 1 run tellraw @a {"text":"death.mcfunction executed","color":"red"}
 execute if score *InShotGame InShotGame matches 1 run item replace entity @s weapon.offhand with air
@@ -28,9 +31,6 @@ execute unless score *InMLGGame InMLGGame matches 1 run give @s arrow 4
 #give @s[team=red] arrow 4
 execute unless score *InGame InGame matches 1 unless score *InBedGame InBedGame matches 1 run execute unless score *InMLGGame InMLGGame matches 1 run give @s arrow 60
 
-execute if score *InShotGame InShotGame matches 1 as @a at @s run attribute @s armor base set 521
-execute if score *InShotGame InShotGame matches 1 as @a at @s run attribute @s armor_toughness base set 8
-execute if score *InShotGame InShotGame matches 1 as @a at @s run attribute @s knockback_resistance base set 999
 
 
 
@@ -70,12 +70,14 @@ execute if score *InBedGame InBedGame matches 1 run give @s[nbt=!{Inventory:[{id
 execute if score *InBedGame InBedGame matches 1 run give @s[nbt=!{Inventory:[{id:"minecraft:stone_axe"}]}] stone_axe
 execute if score *InGame InGame matches 1 run give @s[nbt=!{Inventory:[{id:"minecraft:bow"}]}] bow
 #补充弹药
-execute if score *InShotGame InShotGame matches 1 as @a at @s run function zhanqiao:shot_mode/ammo
 #execute if score *InShotGame InShotGame matches 1 run scoreboard objectives setdisplay sidebar.team.blue ammo
 #execute if score *InShotGame InShotGame matches 1 run scoreboard objectives setdisplay sidebar.team.blue mag
 
 execute if score *InCSGOGame InCSGOGame matches 1 run give @s[nbt=!{Inventory:[{id:"minecraft:diamond_pickaxe"}]}] diamond_pickaxe[can_break={blocks:["obsidian","glass"]}]
 #execute if score @s mainweapon matches 2 at @s run summon interaction ~ ~ ~ {width:0.5,height:0.5,Tags:["bp50_trigger"]}
+execute if score *InShotGame InShotGame matches 1 run attribute @s armor base reset
+execute if score *InShotGame InShotGame matches 1 run attribute @s armor_toughness base reset
+execute if score *InShotGame InShotGame matches 1 run attribute @s knockback_resistance base reset
 execute at @s if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/mainweapon
 execute at @s if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/offweapon
 execute at @s if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/prop

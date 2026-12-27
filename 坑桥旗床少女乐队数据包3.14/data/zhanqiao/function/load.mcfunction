@@ -1,3 +1,5 @@
+function zhanqiao:team/load
+function zhanqiao:map/registry
 function zhanqiao:resetgamescore
 function zhanqiao:reset
 function zhanqiao:gunmu_gg
@@ -98,6 +100,7 @@ scoreboard objectives add cooldown dummy "射击冷却"
 scoreboard objectives add smokeage dummy
 
 #csgo
+scoreboard objectives add c4time dummy
 scoreboard objectives add c4team dummy
 scoreboard objectives add c4position dummy
 scoreboard objectives add randomc4 dummy
@@ -150,3 +153,10 @@ scoreboard objectives add mowanwait dummy
 scoreboard objectives add mowaningamecd dummy
 scoreboard objectives add healthcd dummy
 scoreboard objectives add mowan_damage_taken minecraft.custom:minecraft.damage_taken
+
+execute unless score *maxlefttime maxlefttime matches 1.. run scoreboard players set *maxlefttime maxlefttime 1200
+execute unless score *maxc4time maxc4time matches 1.. run scoreboard players set *maxc4time maxc4time 2400
+
+function zhanqiao:shot_mode/gun/load
+
+function zhanqiao:economy/load

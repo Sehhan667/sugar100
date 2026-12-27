@@ -1,18 +1,18 @@
 {
-    "criteria": {
-        "reloaded": {
-            "trigger": "using_item",
-            "conditions": {
-                "item": {
-                    "items": ["minecraft:crossbow"],
-                    "predicates": {
-                        "charged_projectiles": {}
-                    }
-                }
-            }
+  "criteria": {
+    "hold": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:crossbow",
+          "predicates": {
+            "minecraft:custom_data": "{zq_load:1}"
+          }
         }
-    },
-    "rewards": {
-        "function": "zhanqiao:shot_mode/refill_mag"
+      }
     }
+  },
+  "rewards": {
+    "function": "zhanqiao:shot_mode/gun/pull"
+  }
 }

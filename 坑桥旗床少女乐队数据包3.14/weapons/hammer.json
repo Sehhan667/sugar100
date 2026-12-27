@@ -1,0 +1,40 @@
+{
+  "id": 9,
+  "key": "hammer",
+  "name": "铁砧 .50",
+  "category": "重型手枪",
+  "fire_mode": "single",
+  "interval_ticks": 9,
+  "magazine": 7,
+  "reserve": 28,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 18,
+      "body": 9,
+      "head": 25
+    },
+    {
+      "until": 36,
+      "body": 7.6,
+      "head": 20
+    },
+    {
+      "until": 65,
+      "body": 5.5,
+      "head": 14
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0.14,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "iron_ingot",
+  "color": "green",
+  "pitch": 0.55,
+  "price": 750,
+  "kill_reward": 300,
+  "slot": "pistol"
+}

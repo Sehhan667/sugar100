@@ -1,5 +1,6 @@
 #execute if blocks 593 162 128 596 162 125 611 143 183 all run function zhanqiao:battlebox/blueboxed
 #execute if blocks 593 162 128 596 162 125 604 143 183 all run function zhanqiao:battlebox/redboxed
+execute unless score #phase zq_state matches 2 run return 0
 execute if score *蓝队 score matches 10.. run function zhanqiao:blue_gg
 execute if score *红队 score matches 10.. run function zhanqiao:red_gg
 fill 547 185 174 642 185 79 air

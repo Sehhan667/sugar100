@@ -1,14 +1,10 @@
-#tellraw @a "11111"
-tag @e[type=arrow,limit=3,sort=nearest] add krm_bullet
-summon arrow ^0.74 ^0.9 ^0.8 {Tags:["krm_bullet","mot"],damage:5}
-summon arrow ^-0.74 ^0.9 ^0.8 {Tags:["krm_bullet","mot"],damage:5}
-summon arrow ^ ^0.9 ^0.8 {Tags:["krm_bullet","mot"],damage:5}
-summon arrow ^ ^1.34 ^0.8 {Tags:["krm_bullet","mot"],damage:5}
-summon arrow ^ ^0.34 ^0.8 {Tags:["krm_bullet","mot"],damage:5}
-#为刚生成的箭矢设置发射者owner（复制射击者UUID），保证击杀归属正确
-tag @s add krm_owner
-execute as @e[type=arrow,tag=krm_bullet,distance=..3] run data modify entity @s Owner set from entity @e[tag=krm_owner,limit=1] UUID
-tag @s remove krm_owner
-#advancement revoke @s only krm262
-
-data modify entity @s damage set value 1
+# 一颗中心弹丸，八颗环形弹丸。每颗独立检查掩体、射程和头部。
+function zhanqiao:shot_mode/gun/ray
+execute rotated ~3.2 ~0 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~-3.2 ~0 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~0 ~3.2 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~0 ~-3.2 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~2.3 ~2.3 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~-2.3 ~2.3 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~2.3 ~-2.3 run function zhanqiao:shot_mode/gun/ray
+execute rotated ~-2.3 ~-2.3 run function zhanqiao:shot_mode/gun/ray

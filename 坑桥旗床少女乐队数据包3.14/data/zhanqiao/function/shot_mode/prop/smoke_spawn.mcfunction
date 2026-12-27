@@ -1,19 +1,12 @@
-# 1. 召唤方块展示实体 (Block Display)
-# 我们使用灰色羊毛作为烟雾材质，并将其放大。
-# transformation: [左, 上, 前, 右] 的缩放比例。这里设置为 6x6x6 (3.0d 是半径)。
-summon block_display ~-2.5 ~ ~-2.5 {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[6.0f,6.0f,6.0f]}}
-#summon block_display ~2 ~0.1 ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[6.0f,6.0f,6.0f]}}
-#summon block_display ~1 ~0.1 ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[6.0f,6.0f,6.0f]}}
-#summon block_display ~ ~0.1 ~1 {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[6.0f,6.0f,6.0f]}}
-#summon block_display ~ ~0.1 ~2 {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[6.0f,6.0f,6.0f]}}
-
-tellraw @a "111"
-
-
-#kill @s
-# 2. 召唤粒子效果 (加强视觉，防止方块展示实体太死板)
-# 生成一大团灰色羊毛粒子
-
-
-# 3. 播放声音 (烟雾喷射声)
-#playsound minecraft:entity.generic.extinguish master @a ~ ~ ~ 1 0.5
+# 落点共用坐标，平移交给客户端。九块略微交叠，人在内部仍能看见相邻的面。
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_concrete_powder"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-3.06f,-0.45f,-3.06f],scale:[2.12f,4.45f,2.12f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-1.09f,-0.45f,-3.06f],scale:[2.18f,5.15f,2.12f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_concrete_powder"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.94f,-0.45f,-3.06f],scale:[2.12f,4.65f,2.12f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-3.06f,-0.45f,-1.09f],scale:[2.12f,4.95f,2.18f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_concrete_powder"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-1.09f,-0.45f,-1.09f],scale:[2.18f,5.7f,2.18f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.94f,-0.45f,-1.09f],scale:[2.12f,5.15f,2.18f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_concrete_powder"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-3.06f,-0.45f,0.94f],scale:[2.12f,4.25f,2.12f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_wool"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[-1.09f,-0.45f,0.94f],scale:[2.18f,4.95f,2.12f]}}
+summon block_display ~ ~ ~ {Tags:["smoke_cloud"],block_state:{Name:"minecraft:gray_concrete_powder"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0.94f,-0.45f,0.94f],scale:[2.12f,4.45f,2.12f]}}
+playsound minecraft:block.fire.extinguish player @a[distance=..32] ~ ~ ~ 0.7 0.65
+kill @s

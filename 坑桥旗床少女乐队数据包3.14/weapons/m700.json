@@ -1,0 +1,41 @@
+{
+  "id": 1,
+  "key": "m700",
+  "name": "ZWP 反装装狙击弓",
+  "category": "sniper",
+  "fire_mode": "auto",
+  "interval_ticks": 24,
+  "magazine": 5,
+  "reserve": 25,
+  "quick_charge": 0,
+  "damage": [
+    {
+      "until": 45,
+      "body": 14.5,
+      "head": 29.0
+    },
+    {
+      "until": 80,
+      "body": 13.0,
+      "head": 26.0
+    },
+    {
+      "until": 120,
+      "body": 11.0,
+      "head": 22.0
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0,
+  "pattern": "random",
+  "sneak": "scope",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "egg",
+  "color": "yellow",
+  "pitch": 0.6,
+  "price": 4550,
+  "kill_reward": 150,
+  "slot": "primary",
+  "hip_spread_deg": 3.0
+}

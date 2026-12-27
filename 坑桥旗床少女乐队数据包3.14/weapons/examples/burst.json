@@ -1,0 +1,43 @@
+{
+  "id": 15,
+  "key": "demo_burst",
+  "name": "三连发示例",
+  "category": "rifle",
+  "fire_mode": "burst",
+  "interval_ticks": 6,
+  "magazine": 30,
+  "reserve": 120,
+  "quick_charge": 1,
+  "damage": [
+    {
+      "until": 20,
+      "body": 4.5
+    },
+    {
+      "until": 50,
+      "body": 3.5
+    },
+    {
+      "until": 75,
+      "body": 2.5,
+      "head": 3.75
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0.35,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "crossbow",
+  "color": "yellow",
+  "pitch": 1.55,
+  "burst": {
+    "shots": 3,
+    "interval_ticks": 2
+  },
+  "head_multiplier": 1.6,
+  "slot": "primary",
+  "price": 2600,
+  "kill_reward": 300
+}

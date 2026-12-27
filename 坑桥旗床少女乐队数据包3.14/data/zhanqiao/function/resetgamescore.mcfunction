@@ -1,3 +1,8 @@
+execute as @a[tag=zq_zoom] run function zhanqiao:shot_mode/gun/unzoom
+kill @e[type=block_display,tag=smoke_cloud]
+function zhanqiao:team/end
+function zhanqiao:map/close
+scoreboard players set *InMowanGame InMowanGame 0
 scoreboard players set *InGame InGame 0
 scoreboard players set *InMLGGame InMLGGame 0 
 scoreboard players set *InFlagGame InFlagGame 0

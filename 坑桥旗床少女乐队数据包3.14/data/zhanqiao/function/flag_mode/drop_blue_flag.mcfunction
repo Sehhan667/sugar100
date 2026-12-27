@@ -12,4 +12,5 @@ execute as @a[tag=carrying_blue_flag] run tag @a remove carrying_blue_flag
 
 
 
-scoreboard players set @a deathCount 0
+scoreboard players set @s deathCount 0
+scoreboard players set #blueFlag zq_state 0
