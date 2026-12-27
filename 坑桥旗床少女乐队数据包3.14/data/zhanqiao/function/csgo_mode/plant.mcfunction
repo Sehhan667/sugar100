@@ -10,6 +10,7 @@ scoreboard players set #bomb zq_state 0
 function zhanqiao:csgo_mode/c4time
 execute if score #eco zq_state matches 1 run function zhanqiao:economy/planted
 title @a title "炸弹已安放！"
+title @s actionbar ""
 execute as @a at @s run playsound entity.ender_dragon.hurt player @s
 bossbar set minecraft:time visible true
 clear @a[tag=!carrying_c4] stick

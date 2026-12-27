@@ -1,5 +1,6 @@
 #C4安装进度+1，并按进度播放音调越来越高的harp音色（硬编码，80tick完成）
 scoreboard players add @s c4install 1
+function zhanqiao:csgo_mode/c4_bar
 execute if score @s c4install matches 4 run playsound block.note_block.harp player @s ~ ~ ~ 1 0.5
 execute if score @s c4install matches 8 run playsound block.note_block.harp player @s ~ ~ ~ 1 0.58
 execute if score @s c4install matches 12 run playsound block.note_block.harp player @s ~ ~ ~ 1 0.66
