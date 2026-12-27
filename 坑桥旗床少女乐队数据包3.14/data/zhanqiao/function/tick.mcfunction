@@ -1,5 +1,10 @@
 function zhanqiao:team/tick
 function zhanqiao:shot_mode/gun/preferences
+execute as @e[tag=zq_field] unless score @s zq_epoch = #current zq_epoch run kill @s
+scoreboard players reset @a[scores={death=1..}] zq_life
+execute as @e[type=marker,tag=zq_burn] if score @s zq_due <= #clock zq_state run function zhanqiao:shot_mode/gun/burn/pulse
+execute if score #eco zq_state matches 1 if score #phase zq_state matches 2 run function zhanqiao:economy/field
+execute as @e[type=item,tag=zq_frag] at @s run function zhanqiao:flight/fuse
 function zhanqiao:economy/requests
 #通用计分板：只要任意游戏进行中就为1（每tick根据各玩法标志动态计算）
 
@@ -134,5 +139,3 @@ execute if score *tipstime tipstime matches ..0 run function zhanqiao:tips
 execute if score *tipstime tipstime matches ..0 run scoreboard players set *tipstime tipstime 600
 
 function zhanqiao:buttontick
-
-

@@ -1,3 +1,5 @@
+# 只在出手时调整本包药水初速度，后续重力、碰撞仍由游戏处理。
+execute as @e[type=lingering_potion,tag=!zq_thrown] run function zhanqiao:flight/potion
 # 每颗烟雾弹只生成一次。200 tick 后自动消散。
 execute as @e[type=area_effect_cloud,nbt={potion_contents:{custom_color:114}}] at @s run function zhanqiao:shot_mode/prop/smoke_spawn
 scoreboard players add @e[type=block_display,tag=smoke_cloud] smokeage 1

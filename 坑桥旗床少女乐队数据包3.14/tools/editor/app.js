@@ -154,8 +154,8 @@ function renderForm(){
       num('pellets','每发弹丸数','颗'),field('pattern','散布方式',{random:'随机散布',ring:'固定圆环'}),
       num('spread_deg','基础散布','°'),field('sneak','潜行动作',{none:'无',scope:'开镜',slide:'滑铲'}),
       ...(w.sneak==='scope'?[num('hip_spread_deg','腰射额外散布','°',3,'0')]:[]),
-      field('hit_effect','弹道特效',{none:'普通弹 · 暴击粒子',flame:'龙息弹 · 火焰粒子'})
-    ))
+      field('hit_effect','弹药效果',{none:'普通弹 · 暴击粒子',flame:'龙息弹 · 4 秒灼烧'})
+    ),w.hit_effect==='flame'?'伤害图显示直击伤害。每颗命中后每秒额外造成 0.5 点灼烧，持续 4 秒，可叠加。':'')
  }else{
   content=section('外观与手感',fields(
    field('model','物品模型','text'),field('color','名称颜色',colors),
@@ -241,7 +241,7 @@ $('#form').oninput=e=>{
  if(input.value===''&&!input.validity.badInput&&(optional.includes(key)||last==='head')) delete obj[last];
  else obj[last]=input.type==='number'?(Number.isFinite(input.valueAsNumber)?input.valueAsNumber:''):key==='quick_charge'?Number(input.value):input.value;
  if(key==='sneak'&&w.sneak!=='scope')delete w.hip_spread_deg;
- changed(key==='sneak');
+ changed(key==='sneak'||key==='hit_effect');
 };
 $('#form').onclick=e=>{
  const b=e.target.closest('button');

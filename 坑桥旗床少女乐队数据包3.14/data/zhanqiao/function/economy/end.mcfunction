@@ -1,3 +1,4 @@
+function zhanqiao:flight/clear
 execute if score #planted ec matches 1 if data storage zhanqiao:maps active.csgo run function zhanqiao:economy/clear_site with storage zhanqiao:maps active.csgo
 tag @a remove ec_head
 scoreboard players set #buy ec 0

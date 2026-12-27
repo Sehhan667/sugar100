@@ -1,0 +1,44 @@
+{
+  "id": 16,
+  "key": "mk4",
+  "name": "MK4",
+  "category": "smg",
+  "fire_mode": "burst",
+  "burst": {
+    "shots": 3,
+    "interval_ticks": 1
+  },
+  "interval_ticks": 4,
+  "magazine": 24,
+  "reserve": 72,
+  "quick_charge": 2,
+  "damage": [
+    {
+      "until": 14,
+      "body": 4.4,
+      "head": 7.7
+    },
+    {
+      "until": 28,
+      "body": 3.15,
+      "head": 5.5
+    },
+    {
+      "until": 52,
+      "body": 2,
+      "head": 3.5
+    }
+  ],
+  "pellets": 1,
+  "spread_deg": 0.48,
+  "pattern": "random",
+  "sneak": "none",
+  "hit_effect": "none",
+  "move_speed": 0,
+  "model": "crossbow",
+  "color": "aqua",
+  "pitch": 1.62,
+  "price": 1850,
+  "kill_reward": 500,
+  "slot": "primary"
+}

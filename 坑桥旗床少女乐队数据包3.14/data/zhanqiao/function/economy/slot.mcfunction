@@ -8,5 +8,5 @@ $scoreboard players operation @s ec_pull$(side) -= #q ec
 $data modify storage zhanqiao:guns item set from storage zhanqiao:guns weapons.w$(id)
 # 经济模式预留快捷栏 1、2，普通模式让出已有道具占用的位置。
 data modify storage zhanqiao:guns item.command set value "give @s"
-$execute if score #eco zq_state matches 1 run data modify storage zhanqiao:guns item.command set value "item replace entity @s hotbar.$(side) with"
+$execute if score #eco zq_state matches 1 unless items entity @s hotbar.$(side) * run data modify storage zhanqiao:guns item.command set value "item replace entity @s hotbar.$(side) with"
 function zhanqiao:shot_mode/gun/item with storage zhanqiao:guns item

@@ -1,3 +1,4 @@
+scoreboard players reset @s zq_life
 execute if score #eco zq_state matches 1 if entity @s[tag=ec_play] run function zhanqiao:economy/strip
 tag @s remove ec_play
 scoreboard players reset @s zq_buy

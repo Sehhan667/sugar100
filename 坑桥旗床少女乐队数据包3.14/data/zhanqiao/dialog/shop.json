@@ -8,7 +8,7 @@
     {
       "type": "minecraft:plain_message",
       "width": 440,
-      "contents": "悬停查看参数  ·  同槽换购会替换旧枪，不退款  ·  每轮限一枚投掷物"
+      "contents": "悬停查看参数  ·  同槽换购抛出旧枪，右键拾取  ·  每轮限一枚投掷物"
     }
   ],
   "actions": [
@@ -76,12 +76,30 @@
       }
     },
     {
+      "label": "主  MK4  ＄1850",
+      "tooltip": "smg · 连发 · 24/72 发 · 52 格 · 击杀 +＄500",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 116"
+      }
+    },
+    {
       "label": "主  BP50  ＄2100",
       "tooltip": "rifle · 自动 · 30/120 发 · 64 格 · 击杀 +＄300",
       "width": 148,
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger zq_buy set 102"
+      }
+    },
+    {
+      "label": "主  龙息 AA12  ＄2150",
+      "tooltip": "shotgun · 自动 · 12/48 发 · 16 格 · 击杀 +＄500 · 龙息 7 颗，每颗命中每秒追加 0.5 点，持续 4 秒",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 115"
       }
     },
     {
@@ -95,7 +113,7 @@
     },
     {
       "label": "主  Man O'War  ＄2700",
-      "tooltip": "rifle · 自动 · 12/60 发 · 84 格 · 击杀 +＄300",
+      "tooltip": "rifle · 自动 · 12/60 发 · 84 格 · 击杀 +＄300 · 龙息 1 颗，每颗命中每秒追加 0.5 点，持续 4 秒",
       "width": 148,
       "action": {
         "type": "minecraft:run_command",
@@ -139,8 +157,8 @@
       }
     },
     {
-      "label": "防弹衣  ＄650",
-      "tooltip": "身体减伤 25%",
+      "label": "防弹衣 / 补甲",
+      "tooltip": "新购 ＄650 · 身体减伤 50% · 覆盖 14 点原伤 · 按损耗修复",
       "width": 148,
       "action": {
         "type": "minecraft:run_command",
@@ -148,8 +166,8 @@
       }
     },
     {
-      "label": "头盔  ＄350",
-      "tooltip": "需要防弹衣，头部减伤 20%",
+      "label": "头盔 / 修复",
+      "tooltip": "新购 ＄350 需防弹衣 · 头部减伤 60% · 覆盖 20 点原伤 · 按损耗修复",
       "width": 148,
       "action": {
         "type": "minecraft:run_command",
@@ -184,12 +202,39 @@
       }
     },
     {
-      "label": "手雷  ＄300",
-      "tooltip": "范围伤害",
+      "label": "小摔炮  ＄300",
+      "tooltip": "碰撞即爆",
       "width": 148,
       "action": {
         "type": "minecraft:run_command",
         "command": "trigger zq_buy set 7"
+      }
+    },
+    {
+      "label": "手榴弹  ＄350",
+      "tooltip": "2.5 秒引信，落地弹跳",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 10"
+      }
+    },
+    {
+      "label": "回收主枪",
+      "tooltip": "以标价的一半出售当前主枪",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 8"
+      }
+    },
+    {
+      "label": "回收手枪",
+      "tooltip": "以标价的一半出售当前手枪",
+      "width": 148,
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_buy set 9"
       }
     }
   ],

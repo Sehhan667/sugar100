@@ -1,3 +1,4 @@
+scoreboard players reset @s zq_life
 gamemode survival @s
 execute if score *InBoxGame InBoxGame matches 1 run bossbar set wooltime players @a
 execute if score *InHotSpotGame InHotSpotGame matches 1 unless score *buildinspot buildinspot matches 1 run gamemode adventure @s

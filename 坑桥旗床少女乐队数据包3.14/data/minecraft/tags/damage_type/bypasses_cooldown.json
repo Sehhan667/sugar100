@@ -1,6 +1,8 @@
 {
   "values": [
     "minecraft:arrow",
-    "zhanqiao:bullet"
+    "zhanqiao:bullet",
+    "zhanqiao:dragon_round",
+    "zhanqiao:dragon_burn"
   ]
 }

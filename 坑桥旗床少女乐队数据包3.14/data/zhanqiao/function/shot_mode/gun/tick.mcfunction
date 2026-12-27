@@ -1,3 +1,4 @@
+execute if score #eco zq_state matches 1 if score #phase zq_state matches 2 as @a[tag=ec_play,gamemode=!spectator,tag=!zq_pending,scores={zq_pistol=-1}] run function zhanqiao:economy/select
 # 主副枪使用同一套切换逻辑，只有装配手枪时需要查手持槽。
 execute if score #phase zq_state matches 2 as @a[gamemode=!spectator,tag=!zq_pending,scores={zq_pistol=0..}] run function zhanqiao:economy/select
 scoreboard players remove @a[scores={ec_cd0=1..}] ec_cd0 1

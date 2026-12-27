@@ -1,0 +1,40 @@
+{
+  "id": 15,
+  "key": "aa12",
+  "name": "龙息 AA12",
+  "category": "shotgun",
+  "fire_mode": "auto",
+  "interval_ticks": 5,
+  "magazine": 12,
+  "reserve": 48,
+  "quick_charge": 0,
+  "damage": [
+    {
+      "until": 5,
+      "body": 1.8,
+      "head": 2.34
+    },
+    {
+      "until": 10,
+      "body": 1.05,
+      "head": 1.37
+    },
+    {
+      "until": 16,
+      "body": 0.45,
+      "head": 0.59
+    }
+  ],
+  "pellets": 7,
+  "spread_deg": 3.75,
+  "pattern": "ring",
+  "sneak": "none",
+  "hit_effect": "flame",
+  "move_speed": 0,
+  "model": "crossbow",
+  "color": "gold",
+  "pitch": 0.72,
+  "price": 2150,
+  "kill_reward": 500,
+  "slot": "primary"
+}

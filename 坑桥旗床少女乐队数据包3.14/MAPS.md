@@ -12,18 +12,41 @@
 | 4 | Nuke | | 支持 | | |
 | 5 | Summit | 支持 | 支持 | | 支持 |
 | 6 | Inferno | | 支持 | | |
+| 7 | 琥珀城 AmberMirage | | 支持 | | |
+
+## 随机选图
+
+- 大厅选图墙的「随机地图」和控制面板的「随机地图开关」共用 `/function zhanqiao:map/toggle_random`，默认关闭。用 `/scoreboard players get #random map` 查看，1 为开启，0 为关闭。切换在下一场生效。
+- 开启后无需手选。每场从当前模式支持的地图编号中等概率独立抽取一张，可能连续抽到同一张。结果会在开局时公布。两种爆破共用 csgo 池，换边、重置回合或等待补人不会重新抽图。固定场地玩法保持原样。
+- 随机结果不覆盖手选编号。关闭开关会恢复上次手选。使用 `/data get storage zhanqiao:maps pools` 可以核对各模式的候选编号。
+
+## 琥珀城
+
+大厅选图墙 (6, 109, 19) 或控制面板的「琥珀城 · 选图」对应 `/function zhanqiao:map/ambermirage`。要固定选中请关闭随机。普通爆破和经济爆破共用下列地点。
+
+| 位置 | 主世界坐标 |
+| --- | --- |
+| 地图西北底角 | 576 156 544 |
+| 地图东南顶角 | 719 190 687 |
+| 进攻方（南） | 648 160 669 |
+| 防守方（北） | 648 160 560 |
+| C4 | 648 160 665 |
+| A（红） | 693 160 586 |
+| B（蓝） | 601 160 586 |
+
+地图已写入主世界，9 个结构分片来自 `AmberMirage_1.21.11/AmberMirage-NBT.zip`。无需再放置分片。选中时预加载 9 × 9 个区块，对局结束后释放。
 
 ## 新增地图
 
-1. 在地图表末尾复制一个相似的登记块，改掉 `catalog.m编号` 和 `name`。例如编号 7 对应 `catalog.m7`。同一编号只登记一次。
+1. 在地图表末尾复制一个相似的登记块，修改 `id` 和 `config.name`。同一编号只登记一次。`map/register` 在加载时自动构建按编号查询的目录和按模式抽取的候选列表。
 2. 填入 `chunks`、实际支持的模式及坐标。没有的模式直接省略。多行命令除末行外，每行末尾保留反斜杠。配置值使用双引号的 JSON 写法，便于检查。
 3. 在数据包根目录运行 `python tools/check_maps.py` 检查字段、预加载范围和各模式的开局检查。服务器运行时无需 Python。
-4. 在无人对局时重载。这个包的 `load` 会重置对局、清理红蓝队背包并把所有玩家送回大厅。用 `/scoreboard players set *map map 7` 选图，加入红队或蓝队，点击模式按钮。要在大厅提供新选项，给新按钮配置同一条计分板命令。
+4. 在无人对局时重载。这个包的 `load` 会重置对局、清理红蓝队背包并把所有玩家送回大厅。用 `/scoreboard players set *map map 8` 选图，加入红队或蓝队，点击模式按钮。要在大厅提供新选项，给新按钮配置同一条计分板命令。
 
 以下是仅支持热点的示例，使用 Standoff 的部分坐标演示写法。实际建图时替换为新地图坐标。
 
 ```mcfunction
-data modify storage zhanqiao:maps catalog.m7 set value { \
+function zhanqiao:map/register {"id":8,"config":{ \
     "name":"example", "chunks":"320 348 460 447", \
     "hotspot":{ \
         "red":"341 137 363", "blue":"455 137 433", \
@@ -33,7 +56,7 @@ data modify storage zhanqiao:maps catalog.m7 set value { \
         ], \
         "spawns":[] \
     } \
-}
+}}
 ```
 
 ## 字段约定
@@ -49,6 +72,6 @@ data modify storage zhanqiao:maps catalog.m7 set value { \
 
 - `/data get storage zhanqiao:maps active` 查看本局编号、模式和配置。结束后该字段移除。
 - `/data get storage zhanqiao:maps point` 查看当前热点。`/function zhanqiao:hotspot_mode/spotswitch` 可在热点测试局内立即切点。
-- 未选图、编号未注册或地图不支持当前模式时，系统会提示并拒绝开局，保留 `*map map` 的原值。重新选图或更换模式后，再点击开始。
+- 手动选图时，未选图、编号未注册或地图不支持当前模式时，系统会提示并拒绝开局，保留 `*map map` 的原值。重新选图或更换模式后，再点击开始。
 - 保留原模式启动函数和 `map/go/go*` 入口。旧的逐图内部函数 `hotspot_mode/point/<地图>/*`、`csgo_mode/map<编号>tick` 和 `csgo_mode/map/<地图>/*` 已合并。如果存档命令方块曾直接调用这些内部路径，需改用对应的模式入口。
 - BattleBox 保留独立的固定地图和倒计时，共用区块加载与释放。其他固定场地玩法仍按原逻辑运行。

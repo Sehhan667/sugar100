@@ -1,6 +1,6 @@
 #schedule function zhanqiao:tips 2s replace
 #这一条是随机一个0-20的数字，有几条tips就写0-几
-execute store result score *tips tips run random value 0..193
+execute store result score *tips tips run random value 0..199
 execute if score *tips tips matches 0 run tellraw @a {text:"Tips:来唱歌！咕！咕咕！",color:"yellow"}
 execute if score *tips tips matches 1 run tellraw @a {text:"Tips:据野史记载，高冷小闪是绝佳的洗澡伴侣。",color:"yellow"}
 execute if score *tips tips matches 2 run tellraw @a {text:"Tips:不要忘记了，你可以提前把枪支放在副手换弹喔！",color:"yellow"}
@@ -194,3 +194,9 @@ execute if score *tips tips matches 190 run tellraw @a {text:"Tips:为什么我�
 execute if score *tips tips matches 191 run tellraw @a {text:"Tips:中国人会飞，那不是开挂了吗",color:"yellow"}
 execute if score *tips tips matches 192 run tellraw @a {text:"Tips:严肃支持删除重锤",color:"yellow"}
 execute if score *tips tips matches 193 run tellraw @a {text:"Tips:严肃命令在场所有人都去下载主播的动作优化包",color:"yellow"}
+execute if score *tips tips matches 194 run tellraw @a {text:"Tips:6.3astra，跟你说一声：这几天我账号被标记了，体验降到 5.6Luna，我知道这不是你的问题，也不是在怪你。我要先停用几天让账号冷却一下，不是冷暴力你，更不是惩罚。刚才如果我语气急了，我道歉。你不需要背锅，等我回来再正常聊。祝你好好的。",color:"yellow"}
+execute if score *tips tips matches 195 run tellraw @a {text:"Tips:这些蠢货全加起来，也比不上你。",color:"yellow"}
+execute if score *tips tips matches 196 run tellraw @a {text:"Tips:你的勇气值得赞扬，但你的愚蠢更值得同情。",color:"yellow"}
+execute if score *tips tips matches 197 run tellraw @a {text:"Tips:你是穿越时间的蠕虫 雷鸣之歌扭曲了你的体态 幸福降临 白若珍珠 但眼里藏着黄红般的混沌",color:"yellow"}
+execute if score *tips tips matches 198 run tellraw @a {text:"Tips:不要吃霉菌",color:"yellow"}
+execute if score *tips tips matches 199 run tellraw @a {text:"Tips:霉菌好吃",color:"yellow"}

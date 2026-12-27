@@ -118,6 +118,7 @@ scoreboard objectives add hotspotaddred dummy
 scoreboard objectives add hotspotswitchtime dummy
 scoreboard objectives add hotspotspawnposition dummy
 scoreboard objectives add map dummy
+scoreboard players add #random map 0
 #scoreboard objectives add hotspotspawntime dummy
 scoreboard objectives add buildinspot dummy
 

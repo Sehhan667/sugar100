@@ -23,16 +23,18 @@ def read_registry():
     text = (ROOT / "map/registry.mcfunction").read_text(encoding="utf-8")
     maps = {}
     for line in text.replace("\\\n", "").splitlines():
-        if not line or line.startswith("#") or line == "data modify storage zhanqiao:maps catalog set value {}":
+        if not line or line.startswith("#") or line in {
+            "data modify storage zhanqiao:maps catalog set value {}",
+            "data modify storage zhanqiao:maps pools set value {hotspot:[],csgo:[],flag:[],mowan:[]}",
+        }:
             continue
-        entry = re.fullmatch(r"data modify storage zhanqiao:maps catalog\.m(-?\d+) set value (.*)", line)
-        require(entry, f"登记格式不正确，请检查行尾续行符 {line[:80]}")
-        number = int(entry[1])
-        require(str(number) == entry[1] and number not in maps, f"地图编号无效或重复 {entry[1]}")
-        try:
-            maps[number] = json.loads(entry[2], object_pairs_hook=unique)
-        except ValueError as exc:
-            raise ValueError(f"地图 {number} 的配置有误，{exc}") from exc
+        prefix = "function zhanqiao:map/register "
+        require(line.startswith(prefix), f"登记格式不正确，请检查行尾续行符 {line[:80]}")
+        entry = json.loads(line[len(prefix):], object_pairs_hook=unique)
+        require(isinstance(entry, dict) and set(entry) == {"id", "config"}, "登记项需要 id 和 config")
+        number = entry["id"]
+        require(type(number) is int and -2147483648 <= number <= 2147483647 and number not in maps, f"地图编号无效或重复 {number}")
+        maps[number] = entry["config"]
     return maps
 
 

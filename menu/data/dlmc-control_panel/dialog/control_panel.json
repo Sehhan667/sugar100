@@ -16,6 +16,8 @@
               {"label": "重置地图","action": {"type": "minecraft:run_command","command": "function zhanqiao:gunmu_gg"}},
               {"label": "红队强制得分","action": {"type": "minecraft:run_command","command": "function zhanqiao:redwin"}},
               {"label": "蓝队强制得分","action": {"type": "minecraft:run_command","command": "function zhanqiao:bluewin"}},
+              {"label": "随机地图开关","tooltip":"开局按模式抽取，切换不影响当前对局","action": {"type": "minecraft:run_command","command": "function zhanqiao:map/toggle_random"}},
+              {"label": "琥珀城 · 选图","tooltip":"普通爆破 / 经济爆破，固定选图请先关闭随机","action": {"type": "minecraft:run_command","command": "function zhanqiao:map/ambermirage"}},
               {"label": "经济爆破开局","action": {"type": "minecraft:run_command","command": "function zhanqiao:economy/start"}},
               {"label": "购买装备","action": {"type": "minecraft:run_command","command": "trigger zq_buy"}},
               {"label": "经济爆破战报","action": {"type": "minecraft:run_command","command": "trigger zq_stats"}},

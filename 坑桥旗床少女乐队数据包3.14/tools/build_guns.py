@@ -147,13 +147,17 @@ def build(folder, menu):
     for i, p in sorted(profiles.items(), key=lambda e:(-e[1]["side"],e[1]["price"],e[0])):
         slot = "副" if p["side"] else "主"
         tip = f'{p["category"]} · {p["label"]} · {p["mag"]}/{p["reserve"]} 发 · {p["range"]} 格 · 击杀 +＄{p["reward"]}'
+        if p["flame"]:
+            tip += f' · 龙息 {p["pellets"]} 颗，每颗命中每秒追加 0.5 点，持续 4 秒'
         actions.append(button(f'{slot}  {names[i]}  ＄{p["price"]}',100+i,tip))
-    for code,label,tip in [(2,"防弹衣  ＄650","身体减伤 25%"),(3,"头盔  ＄350","需要防弹衣，头部减伤 20%"),
+    for code,label,tip in [(2,"防弹衣 / 补甲","新购 ＄650 · 身体减伤 50% · 覆盖 14 点原伤 · 按损耗修复"),(3,"头盔 / 修复","新购 ＄350 需防弹衣 · 头部减伤 60% · 覆盖 20 点原伤 · 按损耗修复"),
                            (4,"拆弹器  ＄400","防守方专用，拆弹从 8 秒缩短为 4 秒"),
-                           (5,"烟雾弹  ＄300","阻挡视线"),(6,"闪光弹  ＄200","近距离致盲"),(7,"手雷  ＄300","范围伤害")]:
+                           (5,"烟雾弹  ＄300","阻挡视线"),(6,"闪光弹  ＄200","近距离致盲"),(7,"小摔炮  ＄300","碰撞即爆"),
+                           (10,"手榴弹  ＄350","2.5 秒引信，落地弹跳"),
+                           (8,"回收主枪","以标价的一半出售当前主枪"),(9,"回收手枪","以标价的一半出售当前手枪")]:
         actions.append(button(label,code,tip))
     shop=dict(type="minecraft:multi_action",title="经济爆破  ·  军械库",columns=3,pause=False,after_action="close",
-              body=[dict(type="minecraft:plain_message",width=440,contents="悬停查看参数  ·  同槽换购会替换旧枪，不退款  ·  每轮限一枚投掷物")],
+              body=[dict(type="minecraft:plain_message",width=440,contents="悬停查看参数  ·  同槽换购抛出旧枪，右键拾取  ·  每轮限一枚投掷物")],
               actions=actions,exit_action={"label":"关闭"})
     outputs[ROOT / "data/zhanqiao/dialog/shop.json"] = json.dumps(shop,ensure_ascii=False,indent=2)+"\n"
     # 两套菜单只更新下次发装的偏好。trigger 用编号 + 1，让 0 可以表示没有请求。

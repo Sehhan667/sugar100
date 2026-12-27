@@ -29,13 +29,20 @@ scoreboard players set #gap zq_gun 12
 execute if score #left zq_gun matches 2.. run scoreboard players set #gap zq_gun 45
 $data modify storage zhanqiao:guns active set from storage zhanqiao:guns weapons.w$(id)
 scoreboard players set @a[tag=zq_target] zq_damage 0
+execute if score #flame zq_gun matches 1 run scoreboard players set @a[tag=zq_target] zq_pellets 0
 execute if score #eco zq_state matches 1 run tag @a[tag=zq_target] remove ec_head
+execute if score #eco zq_state matches 1 run scoreboard players set @a[tag=zq_target] ec_wear 0
+execute if score #eco zq_state matches 1 run scoreboard players set @a[tag=zq_target] ec_hwear 0
+scoreboard players set #armorSound zq_gun 0
 scoreboard players set #confirm zq_gun 0
 scoreboard players set #crit zq_gun 0
 execute anchored eyes positioned ^ ^ ^ anchored feet run function zhanqiao:shot_mode/gun/aim with storage zhanqiao:guns active
 execute as @a[tag=zq_target,scores={zq_damage=1..}] at @s run function zhanqiao:shot_mode/gun/apply
-execute if score #confirm zq_gun matches 1 if score #crit zq_gun matches 1 run playsound block.note_block.bell player @s ~ ~ ~ 0.5 1.8
-execute if score #confirm zq_gun matches 1 unless score #crit zq_gun matches 1 run playsound entity.arrow.hit_player player @s ~ ~ ~ 0.45 1
+execute if score #armorSound zq_gun matches 0 if score #confirm zq_gun matches 1 if score #crit zq_gun matches 1 run playsound block.note_block.bell player @s ~ ~ ~ 0.5 1.8
+execute if score #armorSound zq_gun matches 0 if score #confirm zq_gun matches 1 unless score #crit zq_gun matches 1 run playsound entity.arrow.hit_player player @s ~ ~ ~ 0.45 1
+# 同一枪命中多名敌人，射手只听一次，碎甲优先。
+execute if score #armorSound zq_gun matches 1 run playsound block.netherite_block.hit player @s ~ ~ ~ 0.85 0.68
+execute if score #armorSound zq_gun matches 2 run playsound entity.item.break player @s ~ ~ ~ 0.85 1
 execute if score #eco zq_state matches 1 if score #confirm zq_gun matches 1 run scoreboard players add @s ec_hits 1
 tag @a[tag=zq_target] remove zq_target
 tag @s remove zq_origin

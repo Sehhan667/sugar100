@@ -1,3 +1,4 @@
+scoreboard players reset @s zq_life
 gamemode spectator @s
 spectate
 # 优先从存活的队友处开始旁观，没有队友时飞到其他参赛者处。

@@ -8,6 +8,19 @@ scoreboard objectives add ec_cash dummy
 scoreboard objectives add ec_main dummy
 scoreboard objectives add ec_pistol dummy
 scoreboard objectives add ec_vest dummy
+# ec_armor 与 ec_helmet 仅供显示，结算用 ec_plate 和 ec_helm。
+scoreboard objectives add ec_plate dummy
+scoreboard objectives add ec_armor dummy
+scoreboard objectives add ec_wear dummy
+scoreboard objectives add ec_helm dummy
+scoreboard objectives add ec_helmet dummy
+scoreboard objectives add ec_hwear dummy
+# 每 0.01 原伤消耗 6 内部单位。防弹衣覆盖 14 点原伤，头盔覆盖 20 点原伤。
+scoreboard players set #wearRate ec 6
+scoreboard players set #plateMax ec 8400
+scoreboard players set #helmMax ec 12000
+scoreboard players set #helmCost ec 350
+scoreboard players set #vestCost ec 650
 scoreboard objectives add ec_kit dummy
 scoreboard objectives add ec_util dummy
 scoreboard objectives add ec_cut dummy
@@ -41,3 +54,11 @@ scoreboard objectives add ec_pull1 dummy
 scoreboard players set #100 ec 100
 scoreboard players set #20 ec 20
 scoreboard players set #cap ec 16000
+
+scoreboard objectives add zq_fuse dummy
+scoreboard objectives add zq_epoch dummy
+scoreboard players set #two ec 2
+function zhanqiao:flight/clear
+scoreboard objectives add zq_vx dummy
+scoreboard objectives add zq_vy dummy
+scoreboard objectives add zq_vz dummy

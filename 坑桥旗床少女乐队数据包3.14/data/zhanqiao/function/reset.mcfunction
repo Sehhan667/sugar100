@@ -1,3 +1,4 @@
+function zhanqiao:flight/clear
 execute as @a[tag=zq_zoom] run function zhanqiao:shot_mode/gun/unzoom
 kill @e[type=block_display,tag=smoke_cloud]
 # 回合开始前解除阵亡和中途加入的候场状态，确保本次发装包含他们。

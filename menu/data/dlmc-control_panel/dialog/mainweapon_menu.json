@@ -95,6 +95,20 @@
       }
     },
     {
+      "label": "龙息 AA12",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_main set 16"
+      }
+    },
+    {
+      "label": "MK4",
+      "action": {
+        "type": "minecraft:run_command",
+        "command": "trigger zq_pick_main set 17"
+      }
+    },
+    {
       "label": "重生后生效",
       "action": {
         "type": "minecraft:run_command",

@@ -1,5 +1,3 @@
-execute if score #headshot zq_gun matches 1 unless score @s ec_vest matches 2 run return 0
-scoreboard players set #percent ec 75
-execute if score #headshot zq_gun matches 1 run scoreboard players set #percent ec 80
-scoreboard players operation #pellet zq_gun *= #percent ec
-scoreboard players operation #pellet zq_gun /= #100 ec
+# 按弹丸命中部位分别预留耐久，混合命中也不跨部位扣除。
+execute if score #headshot zq_gun matches 1 run return run function zhanqiao:economy/armor/cover {pool:"ec_helm",wear:"ec_hwear",percent:40}
+function zhanqiao:economy/armor/cover {pool:"ec_plate",wear:"ec_wear",percent:50}

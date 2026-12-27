@@ -1,0 +1,18 @@
+﻿琥珀城 / Amber Mirage    Java 1.21.11
+世界存档解压到 saves，确保 AmberMirage/level.dat 只有一层目录。创造模式，虚空世界。
+世界原点 0 61 0，主路脚下高度 64，站立高度 65。南出生 72 65 125，北出生 72 65 16，A 117 65 42，B 25 65 42。
+地图仅含建筑与掩体。未附带爆破游戏逻辑。
+分片包可作为数据包放入目标世界的 datapacks。重载后先确保目标区域已加载。
+示例指令（覆盖 X=0..143, Y=61..95, Z=0..143，含空气，请先备份并选空地）
+/execute positioned 0 61 0 run function amber:place
+手动加载时在结构方块中填写以下名称，并按相对西北底角的偏移设置各片起点。无旋转、无镜像、完整度 1。
+每片 X48 Y35 Z48，行号向南增加，列号向东增加。
+amber:mirage_1_1   +0  +0  +0
+amber:mirage_1_2   +48  +0  +0
+amber:mirage_1_3   +96  +0  +0
+amber:mirage_2_1   +0  +0  +48
+amber:mirage_2_2   +48  +0  +48
+amber:mirage_2_3   +96  +0  +48
+amber:mirage_3_1   +0  +0  +96
+amber:mirage_3_2   +48  +0  +96
+amber:mirage_3_3   +96  +0  +96

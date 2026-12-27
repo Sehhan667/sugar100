@@ -1,3 +1,4 @@
+function zhanqiao:flight/clear
 execute if score *debug debug matches 1 run tellraw @a "resetc4.mcfunction executed"
 tag @a remove carrying_c4
 tag @a remove installing
