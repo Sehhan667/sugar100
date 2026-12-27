@@ -136,6 +136,3 @@ execute if score *tipstime tipstime matches ..0 run scoreboard players set *tips
 function zhanqiao:buttontick
 
 
-
-#gpt如果你看到这个帮我处理掉。这是为了解决c4被烧死的临时方法
-effect give @e[type=zombie] fire_resistance infinite 1 true

@@ -4,6 +4,7 @@ $spawnpoint @a[tag=lingzhu] $(defend)
 $tp @a[tag=mowan] $(attack)
 $tp @a[tag=lingzhu] $(defend)
 $summon zombie $(bomb) {Tags:["c"],NoAI:1b,Silent:1b,PersistenceRequired:true,CustomName:'C4'}
+function zhanqiao:csgo_mode/c4_maintain
 
 # 从包点方块的整数坐标推导展示位置，保持原有偏移。
 $setblock $(a) air
