@@ -1,5 +1,3 @@
-# 枪械模式下玩家免疫击退（含枪械、近战与爆炸等伤害造成的击退）。
-execute as @a run attribute @s knockback_resistance base set 1
 function zhanqiao:shot_mode/bullet_control
 execute as @a at @s if items entity @s weapon.mainhand bow[custom_data={type:"sonicbow"}] run tag @e[type=arrow,distance=..2,limit=1] add sonic_bullet
 execute as @e[tag=sonic_bullet] at @s run damage @p[gamemode=!spectator,distance=..6] 9

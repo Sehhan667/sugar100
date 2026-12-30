@@ -77,7 +77,6 @@ execute if score *InCSGOGame InCSGOGame matches 1 run give @s[nbt=!{Inventory:[{
 #execute if score @s mainweapon matches 2 at @s run summon interaction ~ ~ ~ {width:0.5,height:0.5,Tags:["bp50_trigger"]}
 execute if score *InShotGame InShotGame matches 1 run attribute @s armor base reset
 execute if score *InShotGame InShotGame matches 1 run attribute @s armor_toughness base reset
-execute if score *InShotGame InShotGame matches 1 run attribute @s knockback_resistance base set 1
 execute at @s if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/mainweapon
 execute at @s if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/offweapon
 execute at @s if score *InShotGame InShotGame matches 1 run function zhanqiao:shot_mode/prop
